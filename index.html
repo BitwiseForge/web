@@ -1,1087 +1,1130 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Enfoque Seguro | Seguridad Híbrida Integral</title>
-
-<style>
-
-/* =========================================================
-   CONFIGURACIÓN GENERAL
-   ========================================================= */
-
-:root {
-    --azul-profundo: #0b1f3a;
-    --azul-seguridad: #123b70;
-    --azul-tecnico: #2563eb;
-    --azul-claro: #3b82f6;
-
-    --rojo-profundo: #7f1d1d;
-    --rojo-seguridad: #b91c1c;
-    --rojo-tecnico: #dc2626;
-    --rojo-claro: #ef4444;
-
-    --blanco: #ffffff;
-    --gris-fondo: #f4f7fb;
-    --gris-tarjeta: #ffffff;
-    --texto-oscuro: #172033;
-    --texto-mutado: #64748b;
-
-    --oscuro-principal: #07111f;
-
-    --sombra:
-        0 10px 30px rgba(15, 23, 42, 0.08);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--gris-fondo);
-    color: var(--texto-oscuro);
-    line-height: 1.7;
-}
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-/* =========================================================
-   CONTENEDOR
-   ========================================================= */
+    <title>Enfoque Seguro | Seguridad Híbrida Integral</title>
 
-.contenedor {
-    max-width: 1200px;
-    margin: auto;
-    padding: 0 24px;
-}
+    <style>
 
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
 
-/* =========================================================
-   HEADER
-   ========================================================= */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    background: rgba(255,255,255,0.96);
-    backdrop-filter: blur(12px);
+        :root {
 
-    box-shadow:
-        0 4px 20px rgba(15,23,42,0.08);
+            --azul-oscuro: #071a33;
+            --azul-profundo: #0b2d52;
+            --azul-principal: #124b7a;
+            --azul-tecnico: #1976b8;
+            --azul-claro: #4da3df;
 
-    border-bottom: 3px solid rgba(37,99,235,0.15);
-}
+            --rojo-oscuro: #7f1d2d;
+            --rojo-principal: #b52a3a;
+            --rojo-tecnico: #d94755;
+            --rojo-suave: #fcecef;
 
-.header-box {
-    min-height: 82px;
+            --blanco: #ffffff;
+            --gris-fondo: #f3f6fa;
+            --gris-tarjeta: #ffffff;
+            --gris-borde: #dce4ec;
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-}
+            --texto: #172033;
+            --texto-mutado: #5f6b7a;
 
-.logo-area {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
+            --sombra: 0 12px 35px rgba(7, 26, 51, .10);
 
-.logo-area img {
-    width: 62px;
-    height: 62px;
-    object-fit: contain;
-}
+            --radio: 18px;
+        }
 
-.logo-texto h1 {
-    color: var(--azul-profundo);
-    font-size: 1.35rem;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
 
-.logo-texto span {
-    display: block;
+        /* =====================================================
+           RESET
+        ===================================================== */
 
-    color: var(--rojo-tecnico);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: .7px;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--gris-fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
 
-/* =========================================================
-   NAVEGACIÓN
-   ========================================================= */
+        button,
+        a {
+            font-family: inherit;
+        }
 
-nav {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
 
-nav a {
-    color: var(--texto-oscuro);
-    text-decoration: none;
+        /* =====================================================
+           UTILIDADES
+        ===================================================== */
 
-    font-size: .9rem;
-    font-weight: 700;
+        .contenedor {
+            width: min(1200px, 92%);
+            margin: auto;
+        }
 
-    padding: 9px 12px;
-    border-radius: 7px;
+        .oculto {
+            display: none !important;
+        }
 
-    transition: .3s;
-}
 
-nav a:hover {
-    color: var(--azul-tecnico);
-    background: rgba(37,99,235,.08);
-}
+        /* =====================================================
+           HEADER
+        ===================================================== */
 
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
 
-/* =========================================================
-   BOTÓN CARRITO
-   ========================================================= */
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(15px);
 
-.boton-carrito {
-    position: relative;
+            border-bottom: 1px solid rgba(18,75,122,.12);
 
-    border: none;
-    cursor: pointer;
+            box-shadow:
+                0 5px 25px rgba(7,26,51,.07);
+        }
 
-    color: white;
-    background:
-        linear-gradient(
-            135deg,
-            var(--azul-tecnico),
-            var(--rojo-tecnico)
-        );
+        .header-box {
+            min-height: 82px;
 
-    padding: 10px 16px;
-    border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
 
-    font-weight: 800;
+            gap: 25px;
+        }
 
-    transition: .3s;
-}
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
 
-.boton-carrito:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(37,99,235,.25);
-}
+            min-width: 250px;
+        }
 
-.contador-carrito {
-    position: absolute;
+        .logo {
+            width: 68px;
+            height: 68px;
 
-    top: -8px;
-    right: -8px;
+            object-fit: contain;
 
-    width: 23px;
-    height: 23px;
+            display: block;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            filter:
+                drop-shadow(0 3px 7px rgba(0,0,0,.15));
+        }
 
-    background: var(--rojo-tecnico);
-    color: white;
+        .logo-texto h1 {
+            color: var(--azul-oscuro);
 
-    border-radius: 50%;
+            font-size: 1.25rem;
 
-    font-size: .75rem;
-    font-weight: 900;
-}
+            font-weight: 900;
 
+            letter-spacing: 1.5px;
+        }
 
-/* =========================================================
-   HERO
-   ========================================================= */
+        .logo-texto span {
+            display: block;
 
-.hero {
-    position: relative;
+            color: var(--rojo-principal);
 
-    min-height: 600px;
+            font-size: .68rem;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            font-weight: 800;
 
-    text-align: center;
+            letter-spacing: .6px;
+        }
 
-    color: white;
 
-    background:
-        linear-gradient(
-            135deg,
-            rgba(7,30,63,.94),
-            rgba(127,29,29,.72)
-        ),
-        url("https://www.magnific.com/es/vector-gratis/resumen-antecedentes-tecnologia-segura_6071871.htm")
-        center/cover;
+        /* =====================================================
+           NAVEGACIÓN
+        ===================================================== */
 
-    padding: 110px 24px;
-}
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
 
-.hero-contenido {
-    max-width: 950px;
-}
+            gap: 5px;
 
-.hero h2 {
-    font-size: clamp(2.3rem, 6vw, 4rem);
-    line-height: 1.1;
+            flex-wrap: wrap;
+        }
 
-    margin-bottom: 25px;
+        nav a {
+            text-decoration: none;
 
-    font-weight: 900;
-}
+            color: var(--azul-profundo);
 
-.hero h2 span {
-    background:
-        linear-gradient(
-            90deg,
-            #60a5fa,
-            #ffffff,
-            #f87171
-        );
+            font-size: .9rem;
+            font-weight: 700;
 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
+            padding: 9px 12px;
 
-.hero p {
-    max-width: 850px;
-    margin: auto;
+            border-radius: 9px;
 
-    color: #e2e8f0;
+            transition: .25s ease;
+        }
 
-    font-size: 1.2rem;
-}
+        nav a:hover,
+        nav a.activo {
+            color: white;
 
-.hero-botones {
-    margin-top: 35px;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--azul-principal),
+                    var(--azul-tecnico)
+                );
 
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
+            box-shadow:
+                0 5px 14px rgba(25,118,184,.20);
+        }
 
-.btn {
-    display: inline-block;
+        .nav-carrito {
+            color: white !important;
 
-    padding: 13px 24px;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--rojo-oscuro),
+                    var(--rojo-principal)
+                ) !important;
+        }
 
-    border-radius: 8px;
 
-    text-decoration: none;
+        /* =====================================================
+           PÁGINAS
+        ===================================================== */
 
-    font-weight: 800;
+        .pagina {
+            display: none;
 
-    transition: .3s;
-}
+            min-height: calc(100vh - 82px);
+        }
 
-.btn-principal {
-    background: var(--rojo-tecnico);
-    color: white;
-}
+        .pagina.activa {
+            display: block;
 
-.btn-secundario {
-    border: 2px solid rgba(255,255,255,.7);
-    color: white;
-}
+            animation:
+                aparecer .35s ease;
+        }
 
-.btn:hover {
-    transform: translateY(-3px);
-}
+        @keyframes aparecer {
 
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
 
-/* =========================================================
-   SECCIONES
-   ========================================================= */
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-section {
-    padding: 90px 0;
-}
 
-section:nth-of-type(even) {
-    background: rgba(37,99,235,.025);
-}
+        /* =====================================================
+           HERO
+        ===================================================== */
 
-.titulo-seccion {
-    text-align: center;
+        .hero {
+            min-height: 650px;
 
-    color: var(--azul-profundo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-    font-size: clamp(1.9rem, 4vw, 2.6rem);
+            text-align: center;
 
-    margin-bottom: 45px;
+            color: white;
 
-    text-transform: uppercase;
+            padding: 100px 20px;
 
-    font-weight: 900;
-}
+            position: relative;
 
-.titulo-seccion::after {
-    content: "";
+            overflow: hidden;
 
-    display: block;
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(77,163,223,.25),
+                    transparent 35%
+                ),
 
-    width: 85px;
-    height: 5px;
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(217,71,85,.25),
+                    transparent 35%
+                ),
 
-    margin: 13px auto 0;
+                linear-gradient(
+                    135deg,
+                    #06172c,
+                    #0b3158 55%,
+                    #591d2a
+                );
+        }
 
-    border-radius: 5px;
+        .hero::before {
+            content: "";
 
-    background:
-        linear-gradient(
-            90deg,
-            var(--azul-tecnico),
-            var(--rojo-tecnico)
-        );
-}
+            position: absolute;
 
+            inset: 0;
 
-/* =========================================================
-   MISIÓN / VALORES / VISIÓN
-   ========================================================= */
+            background:
+                linear-gradient(
+                    115deg,
+                    transparent 0%,
+                    rgba(255,255,255,.04) 50%,
+                    transparent 100%
+                );
 
-.tarjetas-info {
-    display: grid;
+            pointer-events: none;
+        }
 
-    grid-template-columns:
-        repeat(3, 1fr);
+        .hero-contenido {
+            position: relative;
 
-    gap: 30px;
-}
+            max-width: 900px;
+        }
 
-.tarjeta-info {
-    position: relative;
+        .hero-etiqueta {
+            display: inline-block;
 
-    min-height: 380px;
+            padding: 7px 15px;
 
-    border-radius: 18px;
+            margin-bottom: 22px;
 
-    overflow: hidden;
+            border-radius: 30px;
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+            background: rgba(255,255,255,.10);
 
-    box-shadow:
-        0 12px 30px rgba(15,23,42,.15);
+            border:
+                1px solid rgba(255,255,255,.20);
 
-    transition:
-        transform .35s ease,
-        box-shadow .35s ease;
-}
+            font-size: .8rem;
 
+            font-weight: 700;
 
-/* MISIÓN */
+            letter-spacing: 1px;
+        }
 
-.tarjeta-mision {
-    background-image:
-        url("https://st3.depositphotos.com/9129706/15105/v/450/depositphotos_151054834-stock-illustration-security-guard-monitoring-service-isometric.jpg");
+        .hero h2 {
+            font-size: clamp(2.3rem, 6vw, 4.3rem);
 
-    border-top: 5px solid var(--azul-tecnico);
-}
+            line-height: 1.05;
 
+            margin-bottom: 25px;
 
-/* VALORES */
+            font-weight: 900;
+        }
 
-.tarjeta-valores {
-    background-image:
-        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEOvjkGdu4UpTSeXNXsQ5XD3tiw_xoYbzM6x1ATk9_mOdnboYL4hqFQ8-9&s=10");
+        .hero h2 span {
+            color: #6fc0ef;
+        }
 
-    border-top: 5px solid var(--rojo-tecnico);
-}
+        .hero p {
+            max-width: 780px;
 
+            margin: auto;
 
-/* VISIÓN */
+            color: #dbe8f4;
 
-.tarjeta-vision {
-    background-image:
-        url("https://st2.depositphotos.com/10325396/48244/i/450/depositphotos_482446648-stock-photo-conceptual-illustration-artificial-intelligence-human.jpg");
+            font-size: 1.15rem;
+        }
 
-    border-top: 5px solid var(--azul-claro);
-}
+        .hero-botones {
+            margin-top: 35px;
 
+            display: flex;
 
-/* CAPA */
+            justify-content: center;
 
-.tarjeta-info::before {
-    content: "";
+            gap: 12px;
 
-    position: absolute;
-    inset: 0;
+            flex-wrap: wrap;
+        }
 
-    background:
-        linear-gradient(
-            135deg,
-            rgba(7,30,63,.91),
-            rgba(15,23,42,.62)
-        );
 
-    z-index: 1;
+        /* =====================================================
+           BOTONES
+        ===================================================== */
 
-    transition: .35s;
-}
+        .btn {
+            border: none;
 
+            cursor: pointer;
 
-/* CONTENIDO */
+            text-decoration: none;
 
-.tarjeta-info .overlay {
-    position: relative;
+            display: inline-flex;
 
-    z-index: 2;
+            align-items: center;
 
-    min-height: 380px;
+            justify-content: center;
 
-    padding: 42px 32px;
+            gap: 8px;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+            padding: 13px 21px;
 
-    color: white;
-}
+            border-radius: 10px;
 
-.tarjeta-info h3 {
-    color: white;
+            font-weight: 800;
 
-    font-size: 2rem;
+            transition: .25s ease;
+        }
 
-    margin-bottom: 20px;
+        .btn:hover {
+            transform: translateY(-2px);
+        }
 
-    font-weight: 900;
-}
+        .btn-azul {
+            color: white;
 
-.tarjeta-info h3::after {
-    content: "";
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--azul-tecnico),
+                    var(--azul-claro)
+                );
 
-    display: block;
+            box-shadow:
+                0 8px 20px rgba(25,118,184,.22);
+        }
 
-    width: 60px;
-    height: 4px;
+        .btn-rojo {
+            color: white;
 
-    margin-top: 10px;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--rojo-oscuro),
+                    var(--rojo-tecnico)
+                );
 
-    border-radius: 5px;
+            box-shadow:
+                0 8px 20px rgba(181,42,58,.20);
+        }
 
-    background:
-        linear-gradient(
-            90deg,
-            var(--azul-claro),
-            var(--rojo-claro)
-        );
-}
+        .btn-blanco {
+            background: white;
 
-.tarjeta-info p {
-    color: #e5e7eb;
+            color: var(--azul-profundo);
+        }
 
-    font-size: 1.05rem;
 
-    line-height: 1.8;
-}
+        /* =====================================================
+           SECCIONES
+        ===================================================== */
 
-.tarjeta-info:hover {
-    transform: translateY(-8px);
+        .seccion {
+            padding: 80px 0;
+        }
 
-    box-shadow:
-        0 20px 45px rgba(15,23,42,.28);
-}
+        .titulo {
+            text-align: center;
 
-.tarjeta-info:hover::before {
-    background:
-        linear-gradient(
-            135deg,
-            rgba(7,30,63,.78),
-            rgba(127,29,29,.72)
-        );
-}
+            margin-bottom: 45px;
+        }
 
+        .titulo h2 {
+            color: var(--azul-oscuro);
 
-/* =========================================================
-   INTRODUCCIÓN
-   ========================================================= */
+            font-size: clamp(2rem, 4vw, 2.8rem);
 
-.introduccion {
-    background:
-        linear-gradient(
-            90deg,
-            rgba(37,99,235,.07),
-            rgba(220,38,38,.04)
-        );
+            font-weight: 900;
+        }
 
-    padding: 30px;
+        .titulo p {
+            max-width: 750px;
 
-    border-radius: 12px;
+            margin: 10px auto 0;
 
-    margin-bottom: 45px;
+            color: var(--texto-mutado);
+        }
 
-    border-left: 6px solid var(--azul-tecnico);
+        .titulo::after {
+            content: "";
 
-    font-size: 1.1rem;
+            display: block;
 
-    color: var(--azul-profundo);
-}
+            width: 80px;
+            height: 4px;
 
+            margin: 15px auto 0;
 
-/* =========================================================
-   ESTRUCTURA
-   ========================================================= */
+            border-radius: 20px;
 
-.contenedor-columnas {
-    display: grid;
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--azul-tecnico),
+                    var(--rojo-principal)
+                );
+        }
 
-    grid-template-columns: 1fr 1fr;
 
-    gap: 40px;
-}
+        /* =====================================================
+           TARJETAS MISIÓN / VALORES / VISIÓN
+        ===================================================== */
 
-.subtitulo-division {
-    color: white;
+        .grid-filosofia {
+            display: grid;
 
-    padding: 16px 20px;
+            grid-template-columns:
+                repeat(3, 1fr);
 
-    margin-bottom: 25px;
+            gap: 25px;
+        }
 
-    border-radius: 10px;
+        .tarjeta-info {
+            min-height: 390px;
 
-    background:
-        linear-gradient(
-            135deg,
-            var(--azul-profundo),
-            var(--azul-seguridad)
-        );
+            position: relative;
 
-    font-size: 1.35rem;
-}
+            overflow: hidden;
 
-.subtitulo-division.cyber {
-    background:
-        linear-gradient(
-            135deg,
-            var(--rojo-profundo),
-            var(--rojo-seguridad)
-        );
-}
+            border-radius: var(--radio);
 
+            background-color: var(--azul-profundo);
 
-/* =========================================================
-   CAJAS DE PUESTOS
-   ========================================================= */
+            background-position: center;
 
-.caja-puesto {
-    background: white;
+            background-size: cover;
 
-    border-radius: 12px;
+            box-shadow: var(--sombra);
 
-    padding: 28px;
+            transition: .3s ease;
+        }
 
-    margin-bottom: 22px;
+        .tarjeta-info:hover {
+            transform: translateY(-7px);
 
-    box-shadow: var(--sombra);
+            box-shadow:
+                0 20px 45px rgba(7,26,51,.17);
+        }
 
-    border-left: 5px solid var(--azul-tecnico);
+        .tarjeta-mision {
 
-    transition: .3s;
-}
+            background-image:
+                url("https://st3.depositphotos.com/9129706/15105/v/450/depositphotos_151054834-stock-illustration-security-guard-monitoring-service-isometric.jpg");
+        }
 
-.columna-cyber .caja-puesto {
-    border-left-color: var(--rojo-tecnico);
-}
+        .tarjeta-valores {
 
-.caja-puesto:hover {
-    transform: translateX(5px);
-}
+            background-image:
+                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEOvjkGdu4UpTSeXNXsQ5XD3tiw_xoYbzM6x1ATk9_mOdnboYL4hqFQ8-9&s=10");
+        }
 
-.caja-puesto h4 {
-    color: var(--azul-profundo);
+        .tarjeta-vision {
 
-    font-size: 1.2rem;
+            background-image:
+                url("https://st2.depositphotos.com/10325396/48244/i/450/depositphotos_482446648-stock-photo-conceptual-illustration-artificial-intelligence-human.jpg");
+        }
 
-    margin-bottom: 10px;
-}
+        .overlay {
+            position: absolute;
 
-.columna-cyber .caja-puesto h4 {
-    color: var(--rojo-profundo);
-}
+            inset: 0;
 
-.caja-puesto p {
-    color: var(--texto-mutado);
+            display: flex;
 
-    text-align: justify;
-}
+            flex-direction: column;
 
+            justify-content: flex-end;
 
-/* =========================================================
-   FILTROS
-   ========================================================= */
+            padding: 30px;
 
-.grid-filtros {
-    display: grid;
+            color: white;
 
-    grid-template-columns:
-        repeat(3, 1fr);
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(5,18,35,.94),
+                    rgba(5,18,35,.50),
+                    rgba(5,18,35,.08)
+                );
+        }
 
-    gap: 24px;
-}
+        .overlay h3 {
+            font-size: 1.8rem;
 
-.caja-filtro {
-    background: white;
+            margin-bottom: 12px;
 
-    border-radius: 12px;
+            color: white;
+        }
 
-    padding: 30px;
+        .overlay p {
+            color: #e9f1f8;
 
-    border-bottom: 4px solid var(--rojo-tecnico);
+            font-size: .98rem;
+        }
 
-    box-shadow: var(--sombra);
 
-    transition: .3s;
-}
+        /* =====================================================
+           INTRODUCCIÓN
+        ===================================================== */
 
-.caja-filtro.confianza {
-    border-bottom-color: var(--azul-tecnico);
-}
+        .introduccion {
+            max-width: 950px;
 
-.caja-filtro:hover {
-    transform: translateY(-5px);
+            margin: 0 auto 35px;
 
-    box-shadow:
-        0 15px 35px rgba(15,23,42,.12);
-}
+            padding: 25px;
 
-.caja-filtro h4 {
-    color: var(--rojo-tecnico);
+            border-left:
+                5px solid var(--azul-tecnico);
 
-    font-size: 1.25rem;
+            border-radius: 12px;
 
-    margin-bottom: 14px;
-}
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(25,118,184,.07),
+                    rgba(181,42,58,.04)
+                );
 
-.caja-filtro.confianza h4 {
-    color: var(--azul-tecnico);
-}
+            color: var(--texto);
+        }
 
-.caja-filtro p {
-    color: var(--texto-mutado);
 
-    text-align: justify;
-}
+        /* =====================================================
+           ESTRUCTURA
+        ===================================================== */
 
-.subtitulo-bloque {
-    text-align: center;
+        .grid-columnas {
+            display: grid;
 
-    color: var(--azul-profundo);
+            grid-template-columns:
+                repeat(2, 1fr);
 
-    margin: 55px 0 25px;
+            gap: 30px;
+        }
 
-    font-size: 1.8rem;
-}
+        .division {
+            padding: 18px 20px;
 
+            margin-bottom: 20px;
 
-/* =========================================================
-   OFERTAS
-   ========================================================= */
+            border-radius: 12px;
 
-.ofertas {
-    background:
-        linear-gradient(
-            180deg,
-            #eef4ff,
-            #f8fafc
-        );
-}
+            color: white;
 
-.grid-ofertas {
-    display: grid;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--azul-oscuro),
+                    var(--azul-principal)
+                );
+        }
 
-    grid-template-columns:
-        repeat(3, 1fr);
+        .division.cyber {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--rojo-oscuro),
+                    var(--rojo-principal)
+                );
+        }
 
-    gap: 25px;
+        .puesto {
+            padding: 25px;
 
-    align-items: stretch;
-}
+            margin-bottom: 18px;
 
-.oferta {
-    position: relative;
+            background: white;
 
-    background: white;
+            border-radius: 14px;
 
-    border-radius: 18px;
+            border-left:
+                4px solid var(--azul-tecnico);
 
-    padding: 35px 28px;
+            box-shadow:
+                0 7px 22px rgba(7,26,51,.06);
 
-    box-shadow:
-        0 12px 30px rgba(15,23,42,.09);
+            transition: .25s ease;
+        }
 
-    border-top: 6px solid var(--azul-tecnico);
+        .columna-cyber .puesto {
+            border-left-color:
+                var(--rojo-principal);
+        }
 
-    display: flex;
-    flex-direction: column;
+        .puesto:hover {
+            transform: translateX(4px);
 
-    transition: .3s;
-}
+            box-shadow:
+                0 12px 28px rgba(7,26,51,.10);
+        }
 
-.oferta:nth-child(2) {
-    border-top-color: var(--rojo-tecnico);
-}
+        .puesto h4 {
+            color: var(--azul-profundo);
 
-.oferta:nth-child(3) {
-    border-top-color: var(--azul-profundo);
-}
+            font-size: 1.2rem;
 
-.oferta:hover {
-    transform: translateY(-7px);
+            margin-bottom: 8px;
+        }
 
-    box-shadow:
-        0 20px 45px rgba(15,23,42,.15);
-}
+        .columna-cyber .puesto h4 {
+            color: var(--rojo-oscuro);
+        }
 
-.oferta h3 {
-    color: var(--azul-profundo);
+        .puesto p {
+            color: var(--texto-mutado);
+        }
 
-    font-size: 1.45rem;
 
-    margin-bottom: 15px;
-}
+        /* =====================================================
+           CONTROLES
+        ===================================================== */
 
-.oferta:nth-child(2) h3 {
-    color: var(--rojo-profundo);
-}
+        .grid-controles {
+            display: grid;
 
-.oferta-descripcion {
-    color: var(--texto-mutado);
+            grid-template-columns:
+                repeat(3, 1fr);
 
-    margin-bottom: 20px;
-}
+            gap: 22px;
+        }
 
-.oferta ul {
-    padding-left: 20px;
+        .control {
+            padding: 30px;
 
-    margin-bottom: 25px;
-}
+            background: white;
 
-.oferta li {
-    margin-bottom: 12px;
+            border-radius: var(--radio);
 
-    color: #475569;
-}
+            border-top:
+                4px solid var(--azul-tecnico);
 
-.precio {
-    margin-top: auto;
+            box-shadow: var(--sombra);
 
-    padding: 18px 0;
+            transition: .25s ease;
+        }
 
-    color: var(--azul-profundo);
+        .control:hover {
+            transform: translateY(-5px);
+        }
 
-    font-size: 1.55rem;
+        .control:nth-child(even) {
+            border-top-color:
+                var(--rojo-principal);
+        }
 
-    font-weight: 900;
-}
+        .numero {
+            width: 42px;
+            height: 42px;
 
-.oferta:nth-child(2) .precio {
-    color: var(--rojo-tecnico);
-}
+            display: flex;
 
-.oferta:nth-child(3) .precio {
-    color: var(--azul-tecnico);
-}
+            align-items: center;
+            justify-content: center;
 
-.btn-comprar {
-    width: 100%;
+            margin-bottom: 15px;
 
-    border: none;
+            border-radius: 50%;
 
-    cursor: pointer;
+            color: white;
 
-    padding: 13px;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--azul-principal),
+                    var(--azul-tecnico)
+                );
 
-    border-radius: 8px;
+            font-weight: 900;
+        }
 
-    background:
-        linear-gradient(
-            90deg,
-            var(--azul-tecnico),
-            var(--azul-seguridad)
-        );
+        .control h3 {
+            margin-bottom: 10px;
 
-    color: white;
+            color: var(--azul-profundo);
+        }
 
-    font-weight: 800;
+        .control p {
+            color: var(--texto-mutado);
+        }
 
-    transition: .3s;
-}
 
-.oferta:nth-child(2) .btn-comprar {
-    background:
-        linear-gradient(
-            90deg,
-            var(--rojo-tecnico),
-            var(--rojo-profundo)
-        );
-}
+        /* =====================================================
+           OFERTAS
+        ===================================================== */
 
-.oferta:nth-child(3) .btn-comprar {
-    background:
-        linear-gradient(
-            90deg,
-            var(--azul-profundo),
-            var(--rojo-profundo)
-        );
-}
+        .grid-ofertas {
+            display: grid;
 
-.btn-comprar:hover {
-    transform: scale(1.02);
-}
+            grid-template-columns:
+                repeat(3, 1fr);
 
+            gap: 25px;
+        }
 
-/* =========================================================
-   CARRITO
-   ========================================================= */
+        .oferta {
+            position: relative;
 
-.carrito-panel {
-    position: fixed;
+            background: white;
 
-    top: 0;
-    right: -450px;
+            border-radius: 20px;
 
-    width: min(420px, 95vw);
-    height: 100vh;
+            overflow: hidden;
 
-    background: white;
+            box-shadow: var(--sombra);
 
-    z-index: 3000;
+            border:
+                1px solid var(--gris-borde);
 
-    box-shadow:
-        -10px 0 35px rgba(15,23,42,.2);
+            transition: .3s ease;
+        }
 
-    padding: 25px;
+        .oferta:hover {
+            transform: translateY(-7px);
 
-    display: flex;
-    flex-direction: column;
+            box-shadow:
+                0 22px 50px rgba(7,26,51,.14);
+        }
 
-    transition: right .35s ease;
-}
+        .oferta-cabecera {
+            padding: 27px;
 
-.carrito-panel.activo {
-    right: 0;
-}
+            color: white;
 
-.carrito-cabecera {
-    display: flex;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--azul-oscuro),
+                    var(--azul-principal)
+                );
+        }
 
-    justify-content: space-between;
-    align-items: center;
+        .oferta:nth-child(2)
+        .oferta-cabecera {
 
-    border-bottom: 1px solid #e2e8f0;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--azul-principal),
+                    var(--azul-tecnico)
+                );
+        }
 
-    padding-bottom: 15px;
-}
+        .oferta:nth-child(3)
+        .oferta-cabecera {
 
-.carrito-cabecera h3 {
-    color: var(--azul-profundo);
-}
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--rojo-oscuro),
+                    var(--rojo-principal)
+                );
+        }
 
-.cerrar-carrito {
-    border: none;
+        .oferta-cabecera h3 {
+            font-size: 1.45rem;
 
-    background: #fee2e2;
+            margin-bottom: 10px;
+        }
 
-    color: var(--rojo-tecnico);
+        .oferta-cuerpo {
+            padding: 25px;
+        }
 
-    width: 35px;
-    height: 35px;
+        .oferta-descripcion {
+            color: var(--texto-mutado);
 
-    border-radius: 50%;
+            font-size: .95rem;
 
-    cursor: pointer;
+            margin-bottom: 20px;
+        }
 
-    font-size: 1.2rem;
-}
+        .oferta ul {
+            list-style: none;
 
-.carrito-items {
-    flex: 1;
+            margin-bottom: 25px;
+        }
 
-    overflow-y: auto;
+        .oferta li {
+            position: relative;
 
-    padding: 20px 0;
-}
+            padding-left: 23px;
 
-.item-carrito {
-    padding: 15px 0;
+            margin-bottom: 9px;
 
-    border-bottom: 1px solid #e2e8f0;
-}
+            font-size: .9rem;
+        }
 
-.item-carrito strong {
-    color: var(--azul-profundo);
-}
+        .oferta li::before {
+            content: "✓";
 
-.item-precio {
-    color: var(--rojo-tecnico);
+            position: absolute;
 
-    font-weight: 800;
-}
+            left: 0;
 
-.eliminar-item {
-    margin-top: 8px;
+            color: var(--rojo-principal);
 
-    border: none;
+            font-weight: 900;
+        }
 
-    background: transparent;
+        .precio {
+            padding-top: 18px;
 
-    color: var(--rojo-tecnico);
+            border-top:
+                1px solid var(--gris-borde);
 
-    cursor: pointer;
+            margin-bottom: 18px;
+        }
 
-    font-size: .85rem;
-}
+        .precio small {
+            display: block;
 
-.carrito-total {
-    border-top: 2px solid #e2e8f0;
+            color: var(--texto-mutado);
+        }
 
-    padding-top: 20px;
+        .precio strong {
+            display: block;
 
-    font-size: 1.25rem;
+            color: var(--azul-oscuro);
 
-    font-weight: 900;
+            font-size: 1.8rem;
+        }
 
-    display: flex;
-    justify-content: space-between;
-}
 
-.btn-finalizar {
-    margin-top: 15px;
+        /* =====================================================
+           CARRITO
+        ===================================================== */
 
-    width: 100%;
+        .carrito-layout {
+            display: grid;
 
-    padding: 14px;
+            grid-template-columns:
+                1fr 350px;
 
-    border: none;
+            gap: 30px;
 
-    border-radius: 8px;
+            align-items: start;
+        }
 
-    cursor: pointer;
+        .carrito-lista,
+        .carrito-resumen {
+            background: white;
 
-    background:
-        linear-gradient(
-            90deg,
-            var(--azul-tecnico),
-            var(--rojo-tecnico)
-        );
+            border-radius: 18px;
 
-    color: white;
+            box-shadow: var(--sombra);
+        }
 
-    font-weight: 900;
-}
+        .carrito-lista {
+            padding: 25px;
+        }
 
+        .item-carrito {
+            display: flex;
 
-/* =========================================================
-   FOOTER
-   ========================================================= */
+            justify-content: space-between;
 
-footer {
-    background:
-        linear-gradient(
-            135deg,
-            var(--oscuro-principal),
-            var(--azul-profundo)
-        );
+            align-items: center;
 
-    color: white;
+            gap: 20px;
 
-    text-align: center;
+            padding: 20px 0;
 
-    padding: 45px 24px;
+            border-bottom:
+                1px solid var(--gris-borde);
+        }
 
-    border-top: 4px solid var(--rojo-tecnico);
-}
+        .item-carrito:last-child {
+            border-bottom: none;
+        }
 
-footer p {
-    color: #cbd5e1;
-}
+        .item-carrito h3 {
+            color: var(--azul-profundo);
 
+            font-size: 1.1rem;
+        }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+        .item-carrito span {
+            color: var(--rojo-principal);
 
-@media (max-width: 1000px) {
+            font-weight: 900;
+        }
 
-    .tarjetas-info,
-    .grid-ofertas,
-    .grid-filtros {
-        grid-template-columns: 1fr 1fr;
-    }
+        .btn-eliminar {
+            border: none;
 
-    .contenedor-columnas {
-        grid-template-columns: 1fr;
-    }
+            background: var(--rojo-suave);
 
-}
+            color: var(--rojo-oscuro);
 
-@media (max-width: 700px) {
+            padding: 8px 12px;
 
-    .header-box {
-        flex-direction: column;
+            border-radius: 8px;
 
-        padding: 15px 0;
-    }
+            cursor: pointer;
 
-    nav {
-        gap: 2px;
-    }
+            font-weight: 700;
+        }
 
-    nav a {
-        font-size: .78rem;
-        padding: 7px;
-    }
+        .carrito-resumen {
+            padding: 28px;
 
-    .tarjetas-info,
-    .grid-ofertas,
-    .grid-filtros {
-        grid-template-columns: 1fr;
-    }
+            position: sticky;
 
-    .tarjeta-info,
-    .tarjeta-info .overlay {
-        min-height: 330px;
-    }
+            top: 110px;
+        }
 
-    .hero {
-        min-height: 520px;
-        padding: 80px 20px;
-    }
+        .carrito-resumen h3 {
+            color: var(--azul-profundo);
 
-}
+            margin-bottom: 15px;
+        }
 
-</style>
+        .total {
+            font-size: 2rem;
+
+            color: var(--rojo-principal);
+
+            font-weight: 900;
+
+            margin: 15px 0 20px;
+        }
+
+        .carrito-vacio {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            color: var(--texto-mutado);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            margin-top: 50px;
+
+            padding: 45px 20px;
+
+            text-align: center;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--azul-oscuro),
+                    #0b3158,
+                    var(--rojo-oscuro)
+                );
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        footer p {
+            color: #d7e2ed;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .grid-filosofia,
+            .grid-ofertas,
+            .grid-controles {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .grid-columnas {
+                grid-template-columns: 1fr;
+            }
+
+            .carrito-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .carrito-resumen {
+                position: static;
+            }
+        }
+
+        @media (max-width: 760px) {
+
+            .header-box {
+                flex-direction: column;
+
+                padding: 12px 0;
+            }
+
+            .logo-area {
+                justify-content: center;
+
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: .78rem;
+
+                padding: 7px 8px;
+            }
+
+            .grid-filosofia,
+            .grid-ofertas,
+            .grid-controles {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 560px;
+            }
+
+            .seccion {
+                padding: 60px 0;
+            }
+
+            .item-carrito {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+        }
+
+    </style>
 </head>
 
 
 <body>
 
 
-<!-- ======================================================
+<!-- =========================================================
      HEADER
-     ====================================================== -->
+========================================================= -->
 
 <header>
 
@@ -1090,8 +1133,9 @@ footer p {
         <div class="logo-area">
 
             <img
-                src="logo.png"
+                src="logo.png.jpeg"
                 alt="Logo Enfoque Seguro"
+                class="logo"
             >
 
             <div class="logo-texto">
@@ -1109,40 +1153,54 @@ footer p {
 
         <nav>
 
-            <a href="#inicio">
+            <a
+                href="#"
+                class="nav-link activo"
+                data-pagina="inicio"
+            >
                 Inicio
             </a>
 
-            <a href="#identidad">
+            <a
+                href="#"
+                class="nav-link"
+                data-pagina="filosofia"
+            >
                 Filosofía
             </a>
 
-            <a href="#rangos">
+            <a
+                href="#"
+                class="nav-link"
+                data-pagina="estructura"
+            >
                 Estructura
             </a>
 
-            <a href="#filtros">
+            <a
+                href="#"
+                class="nav-link"
+                data-pagina="controles"
+            >
                 Controles
             </a>
 
-            <a href="#ofertas">
+            <a
+                href="#"
+                class="nav-link"
+                data-pagina="ofertas"
+            >
                 Ofertas
             </a>
 
-            <button
-                class="boton-carrito"
-                onclick="abrirCarrito()"
+            <a
+                href="#"
+                class="nav-link nav-carrito"
+                data-pagina="carrito"
             >
                 🛒 Carrito
-
-                <span
-                    class="contador-carrito"
-                    id="contadorCarrito"
-                >
-                    0
-                </span>
-
-            </button>
+                <span id="contadorCarrito">0</span>
+            </a>
 
         </nav>
 
@@ -1152,364 +1210,631 @@ footer p {
 
 
 
-<!-- ======================================================
-     HERO
-     ====================================================== -->
+<!-- =========================================================
+     PÁGINA INICIO
+========================================================= -->
 
-<section class="hero" id="inicio">
+<main
+    id="inicio"
+    class="pagina activa"
+>
 
-    <div class="hero-contenido">
+    <section class="hero">
 
-        <h2>
-            Líderes en
-            <span>
-                Seguridad Híbrida Integral
-            </span>
-        </h2>
+        <div class="hero-contenido">
 
-        <p>
-            Garantizando la confluencia estratégica
-            entre la fuerza táctica operativa terrestre
-            y la ciberseguridad avanzada.
-        </p>
-
-        <div class="hero-botones">
-
-            <a
-                href="#ofertas"
-                class="btn btn-principal"
-            >
-                Ver soluciones
-            </a>
-
-            <a
-                href="#identidad"
-                class="btn btn-secundario"
-            >
-                Conocer nuestra empresa
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================================
-     MISIÓN - VALORES - VISIÓN
-     ====================================================== -->
-
-<section id="identidad">
-
-    <div class="contenedor">
-
-        <h2 class="titulo-seccion">
-            Misión, Valores y Visión
-        </h2>
-
-
-        <div class="tarjetas-info">
-
-
-            <!-- MISIÓN -->
-
-            <div class="tarjeta-info tarjeta-mision">
-
-                <div class="overlay">
-
-                    <h3>
-                        Misión
-                    </h3>
-
-                    <p>
-                        Proteger la tranquilidad, la vida y
-                        los activos de nuestros clientes
-                        mediante soluciones integrales de
-                        seguridad, combinando personal
-                        capacitado con tecnología de
-                        vanguardia para mitigar riesgos
-                        de manera eficiente.
-                    </p>
-
-                </div>
-
+            <div class="hero-etiqueta">
+                SEGURIDAD FÍSICA + TECNOLOGÍA + CIBERSEGURIDAD
             </div>
 
-
-
-            <!-- VALORES -->
-
-            <div class="tarjeta-info tarjeta-valores">
-
-                <div class="overlay">
-
-                    <h3>
-                        Valores
-                    </h3>
-
-                    <p>
-                        Confianza, responsabilidad,
-                        innovación, disciplina,
-                        compromiso, profesionalismo,
-                        integridad y protección integral.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- VISIÓN -->
-
-            <div class="tarjeta-info tarjeta-vision">
-
-                <div class="overlay">
-
-                    <h3>
-                        Visión
-                    </h3>
-
-                    <p>
-                        Para el año 2035, consolidarnos
-                        como un referente líder de la
-                        seguridad híbrida integral,
-                        fusionando la fuerza táctica
-                        terrestre con soluciones avanzadas
-                        de ciberseguridad.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================================
-     ESTRUCTURA
-     ====================================================== -->
-
-<section id="rangos">
-
-    <div class="contenedor">
-
-        <h2 class="titulo-seccion">
-            Estructura de rangos y funciones
-        </h2>
-
-
-        <div class="introduccion">
+            <h2>
+                Líderes en
+                <span>Seguridad Híbrida Integral</span>
+            </h2>
 
             <p>
-                Para cumplir con nuestras misiones y
-                mitigar riesgos de manera eficaz,
-                nuestra organización mantiene una línea
-                de mando profesional adaptada a las
-                demandas de la seguridad moderna.
+                Garantizando la confluencia estratégica entre
+                la fuerza táctica operativa terrestre,
+                el monitoreo inteligente y la ciberseguridad avanzada.
             </p>
+
+            <div class="hero-botones">
+
+                <button
+                    class="btn btn-azul"
+                    onclick="mostrarPagina('ofertas')"
+                >
+                    Ver soluciones
+                </button>
+
+                <button
+                    class="btn btn-rojo"
+                    onclick="mostrarPagina('filosofia')"
+                >
+                    Conocer la empresa
+                </button>
+
+            </div>
 
         </div>
 
-
-        <div class="contenedor-columnas">
-
-
-            <!-- SEGURIDAD FÍSICA -->
-
-            <div class="columna-fisica">
-
-                <h3 class="subtitulo-division">
-
-                    División de seguridad física
-                    y monitoreo
-
-                </h3>
+    </section>
 
 
-                <div class="caja-puesto">
+    <section class="seccion">
 
-                    <h4>
-                        Director de operaciones
-                    </h4>
+        <div class="contenedor">
 
-                    <p>
-                        Máxima autoridad en el terreno,
-                        encargada de supervisar contratos
-                        comerciales, diseñar planes de
-                        seguridad integral a gran escala
-                        y auditar la calidad de los
-                        servicios físicos y tecnológicos.
-                    </p>
+            <div class="titulo">
 
-                </div>
+                <h2>
+                    Nuestra filosofía
+                </h2>
+
+                <p>
+                    Una estrategia de seguridad que combina
+                    personas, tecnología y prevención.
+                </p>
+
+            </div>
 
 
-                <div class="caja-puesto">
+            <div class="grid-filosofia">
 
-                    <h4>
-                        Supervisor de zona
-                    </h4>
+                <!-- MISIÓN -->
 
-                    <p>
-                        Responsable de controlar
-                        directamente los puestos físicos,
-                        realizar auditorías y visitas
-                        sorpresa de control y reportar
-                        inmediatamente cualquier novedad
-                        o vulnerabilidad.
-                    </p>
+                <div class="tarjeta-info tarjeta-mision">
+
+                    <div class="overlay">
+
+                        <h3>
+                            Misión
+                        </h3>
+
+                        <p>
+                            Proteger la tranquilidad, la vida y
+                            los activos de nuestros clientes
+                            mediante soluciones integrales de
+                            seguridad, combinando personal
+                            capacitado con tecnología de
+                            vanguardia para mitigar riesgos
+                            de manera eficiente.
+                        </p>
+
+                    </div>
 
                 </div>
 
 
-                <div class="caja-puesto">
+                <!-- VALORES -->
 
-                    <h4>
-                        Operador de monitoreo
-                    </h4>
+                <div class="tarjeta-info tarjeta-valores">
 
-                    <p>
-                        Especialista encargado de vigilar
-                        los circuitos cerrados de televisión,
-                        gestionar sistemas de alarma y
-                        coordinar respuestas ante
-                        emergencias físicas o alertas.
-                    </p>
+                    <div class="overlay">
 
-                </div>
+                        <h3>
+                            Valores
+                        </h3>
 
+                        <p>
+                            Confianza, responsabilidad,
+                            innovación, disciplina,
+                            compromiso, profesionalismo,
+                            integridad y protección integral.
+                        </p>
 
-                <div class="caja-puesto">
-
-                    <h4>
-                        Guardia de élite / corporativo
-                    </h4>
-
-                    <p>
-                        Custodio especializado para
-                        proteger activos de alto valor,
-                        interactuar con ejecutivos y
-                        controlar accesos y sistemas
-                        críticos.
-                    </p>
+                    </div>
 
                 </div>
 
 
-                <div class="caja-puesto">
+                <!-- VISIÓN -->
 
-                    <h4>
-                        Guardia de seguridad físico
-                    </h4>
+                <div class="tarjeta-info tarjeta-vision">
 
-                    <p>
-                        Elemento operativo encargado de
-                        realizar patrullajes continuos,
-                        controlar visitantes y garantizar
-                        el resguardo perimetral.
-                    </p>
+                    <div class="overlay">
+
+                        <h3>
+                            Visión
+                        </h3>
+
+                        <p>
+                            Para el año 2035, consolidarnos
+                            como un referente líder de la
+                            seguridad híbrida integral,
+                            fusionando la fuerza táctica
+                            terrestre con soluciones avanzadas
+                            de ciberseguridad.
+                        </p>
+
+                    </div>
 
                 </div>
 
             </div>
 
+        </div>
+
+    </section>
 
 
-            <!-- CIBERSEGURIDAD -->
+    <section class="seccion">
 
-            <div class="columna-cyber">
+        <div class="contenedor">
 
-                <h3 class="subtitulo-division cyber">
+            <div class="introduccion">
 
-                    División de ciberseguridad
+                <strong>
+                    Seguridad híbrida integral
+                </strong>
 
-                </h3>
+                <p>
+                    Enfoque Seguro integra seguridad física,
+                    monitoreo remoto, infraestructura tecnológica
+                    y ciberseguridad para construir una estrategia
+                    de protección adaptada a cada organización.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
 
 
-                <div class="caja-puesto">
 
-                    <h4>
-                        Director de ciberseguridad (CISO)
-                    </h4>
+<!-- =========================================================
+     PÁGINA FILOSOFÍA
+========================================================= -->
+
+<section
+    id="filosofia"
+    class="pagina"
+>
+
+    <div class="seccion">
+
+        <div class="contenedor">
+
+            <div class="titulo">
+
+                <h2>
+                    Misión, Valores y Visión
+                </h2>
+
+                <p>
+                    Los principios que orientan
+                    nuestra estrategia.
+                </p>
+
+            </div>
+
+
+            <div class="grid-filosofia">
+
+                <div class="tarjeta-info tarjeta-mision">
+
+                    <div class="overlay">
+
+                        <h3>
+                            Misión
+                        </h3>
+
+                        <p>
+                            Proteger la tranquilidad,
+                            la vida y los activos de
+                            nuestros clientes mediante
+                            soluciones integrales.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tarjeta-info tarjeta-valores">
+
+                    <div class="overlay">
+
+                        <h3>
+                            Valores
+                        </h3>
+
+                        <p>
+                            Confianza, responsabilidad,
+                            innovación, disciplina,
+                            compromiso, profesionalismo,
+                            integridad y protección.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tarjeta-info tarjeta-vision">
+
+                    <div class="overlay">
+
+                        <h3>
+                            Visión
+                        </h3>
+
+                        <p>
+                            Para 2035 buscamos consolidarnos
+                            como referente líder de seguridad
+                            híbrida integral.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     PÁGINA ESTRUCTURA
+========================================================= -->
+
+<section
+    id="estructura"
+    class="pagina"
+>
+
+    <div class="seccion">
+
+        <div class="contenedor">
+
+            <div class="titulo">
+
+                <h2>
+                    Estructura de seguridad
+                </h2>
+
+                <p>
+                    Organización profesional de nuestras
+                    capacidades físicas y digitales.
+                </p>
+
+            </div>
+
+
+            <div class="grid-columnas">
+
+
+                <!-- SEGURIDAD FÍSICA -->
+
+                <div>
+
+                    <div class="division">
+
+                        <h3>
+                            División de Seguridad Física
+                        </h3>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Director de operaciones
+                        </h4>
+
+                        <p>
+                            Supervisa contratos, diseña planes
+                            integrales de seguridad y audita
+                            la calidad de los servicios.
+                        </p>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Supervisor de zona
+                        </h4>
+
+                        <p>
+                            Controla los puestos físicos,
+                            realiza auditorías y visitas
+                            de control.
+                        </p>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Operador de monitoreo
+                        </h4>
+
+                        <p>
+                            Supervisa CCTV, sistemas de alarma
+                            y coordina respuestas ante
+                            emergencias.
+                        </p>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Guardia de élite / corporativo
+                        </h4>
+
+                        <p>
+                            Protección especializada de
+                            activos y personas de alto valor.
+                        </p>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Guardia de seguridad físico
+                        </h4>
+
+                        <p>
+                            Patrullaje, control de visitantes
+                            y protección perimetral.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CIBERSEGURIDAD -->
+
+                <div class="columna-cyber">
+
+                    <div class="division cyber">
+
+                        <h3>
+                            División de Ciberseguridad
+                        </h3>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Director de Ciberseguridad (CISO)
+                        </h4>
+
+                        <p>
+                            Diseña la estrategia de defensa
+                            digital y gestiona incidentes
+                            críticos.
+                        </p>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Consultores y auditores
+                        </h4>
+
+                        <p>
+                            Evalúan vulnerabilidades,
+                            riesgos y fallos de seguridad.
+                        </p>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Analistas SOC
+                        </h4>
+
+                        <p>
+                            Monitorean redes, gestionan
+                            alertas y escalan incidentes.
+                        </p>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Especialistas IR
+                        </h4>
+
+                        <p>
+                            Responden ante incidentes,
+                            contienen ataques y apoyan
+                            la recuperación.
+                        </p>
+
+                    </div>
+
+
+                    <div class="puesto">
+
+                        <h4>
+                            Técnico de soporte de seguridad
+                        </h4>
+
+                        <p>
+                            Implementa herramientas de
+                            protección, antivirus,
+                            firewalls y permisos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     PÁGINA CONTROLES
+========================================================= -->
+
+<section
+    id="controles"
+    class="pagina"
+>
+
+    <div class="seccion">
+
+        <div class="contenedor">
+
+            <div class="titulo">
+
+                <h2>
+                    Controles de Confianza
+                </h2>
+
+                <p>
+                    Procesos destinados a fortalecer
+                    la selección y confiabilidad del personal.
+                </p>
+
+            </div>
+
+
+            <div class="grid-controles">
+
+
+                <div class="control">
+
+                    <div class="numero">
+                        01
+                    </div>
+
+                    <h3>
+                        Validación de identidad
+                    </h3>
 
                     <p>
-                        Diseña la estrategia de defensa
-                        digital, gestiona incidentes
-                        críticos y audita la infraestructura
-                        de red.
+                        Verificación de identidad y
+                        documentación mediante procesos
+                        de validación apropiados.
                     </p>
 
                 </div>
 
 
-                <div class="caja-puesto">
+                <div class="control">
 
-                    <h4>
-                        Consultores y auditores
-                    </h4>
+                    <div class="numero">
+                        02
+                    </div>
+
+                    <h3>
+                        Historial de antecedentes
+                    </h3>
 
                     <p>
-                        Evalúan vulnerabilidades, riesgos
-                        en sistemas y fallos lógicos.
-                        Ejecutan pruebas de seguridad y
-                        entregan planes de remediación.
+                        Revisión de antecedentes y
+                        referencias laborales respetando
+                        las normas aplicables.
                     </p>
 
                 </div>
 
 
-                <div class="caja-puesto">
+                <div class="control">
 
-                    <h4>
-                        Analistas de SOC
-                    </h4>
+                    <div class="numero">
+                        03
+                    </div>
+
+                    <h3>
+                        Evaluación financiera
+                    </h3>
 
                     <p>
-                        Monitorean el tráfico de red,
-                        gestionan alertas y escalan
-                        incidentes digitales utilizando
-                        plataformas SIEM y XDR.
+                        Evaluación de factores financieros
+                        relevantes cuando corresponda.
                     </p>
 
                 </div>
 
 
-                <div class="caja-puesto">
+                <div class="control">
 
-                    <h4>
-                        Especialistas de respuesta
-                        a incidentes
-                    </h4>
+                    <div class="numero">
+                        04
+                    </div>
+
+                    <h3>
+                        Evaluación psicométrica
+                    </h3>
 
                     <p>
-                        Mitigan ataques, recuperan
-                        sistemas afectados y protegen
-                        información crítica durante
-                        incidentes de seguridad.
+                        Evaluación profesional de
+                        comportamiento, presión,
+                        disciplina y apego a normas.
                     </p>
 
                 </div>
 
 
-                <div class="caja-puesto">
+                <div class="control">
 
-                    <h4>
-                        Técnico de soporte de seguridad
-                    </h4>
+                    <div class="numero">
+                        05
+                    </div>
+
+                    <h3>
+                        Entrevista de seguridad
+                    </h3>
 
                     <p>
-                        Instala herramientas de protección,
-                        antivirus, firewalls y gestiona
-                        permisos de identidad y acceso.
+                        Entrevistas estructuradas para
+                        verificar información y detectar
+                        inconsistencias.
+                    </p>
+
+                </div>
+
+
+                <div class="control">
+
+                    <div class="numero">
+                        06
+                    </div>
+
+                    <h3>
+                        Evaluación de confiabilidad
+                    </h3>
+
+                    <p>
+                        Última etapa de evaluación antes
+                        de incorporar al candidato.
                     </p>
 
                 </div>
@@ -1524,419 +1849,337 @@ footer p {
 
 
 
-<!-- ======================================================
-     CONTROLES DE CONFIANZA
-     ====================================================== -->
-
-<section id="filtros">
-
-    <div class="contenedor">
-
-        <h2 class="titulo-seccion">
-
-            Filtros de seguridad y
-            controles de confianza
-
-        </h2>
-
-
-        <div class="introduccion">
-
-            <p>
-                Implementamos procesos estrictos de
-                selección y evaluación para reducir
-                riesgos de infiltración, fraude y
-                pérdida de información.
-            </p>
-
-        </div>
-
-
-        <div class="grid-filtros">
-
-
-            <div class="caja-filtro">
-
-                <h4>
-                    Validación de identidad
-                </h4>
-
-                <p>
-                    Verificamos la identidad y documentación
-                    de los candidatos mediante procesos
-                    establecidos de validación para reducir
-                    riesgos de suplantación.
-                </p>
-
-            </div>
-
-
-            <div class="caja-filtro">
-
-                <h4>
-                    Historial de antecedentes
-                </h4>
-
-                <p>
-                    Revisamos la información disponible y
-                    las referencias laborales correspondientes
-                    para evaluar antecedentes y confiabilidad.
-                </p>
-
-            </div>
-
-
-            <div class="caja-filtro">
-
-                <h4>
-                    Evaluación financiera
-                </h4>
-
-                <p>
-                    Cuando legalmente corresponde y con las
-                    autorizaciones necesarias, se evalúan
-                    factores financieros relevantes para
-                    identificar posibles riesgos.
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-        <h3 class="subtitulo-bloque">
-
-            Evaluación psicológica y de confianza
-
-        </h3>
-
-
-        <div class="grid-filtros">
-
-
-            <div class="caja-filtro confianza">
-
-                <h4>
-                    Pruebas psicométricas
-                </h4>
-
-                <p>
-                    Evaluamos aspectos relacionados con
-                    manejo de presión, control de impulsos,
-                    responsabilidad y apego a las normas.
-                </p>
-
-            </div>
-
-
-            <div class="caja-filtro confianza">
-
-                <h4>
-                    Entrevista de seguridad
-                </h4>
-
-                <p>
-                    Utilizamos entrevistas estructuradas
-                    para identificar inconsistencias y
-                    evaluar la confiabilidad profesional
-                    del candidato.
-                </p>
-
-            </div>
-
-
-            <div class="caja-filtro confianza">
-
-                <h4>
-                    Evaluaciones adicionales
-                </h4>
-
-                <p>
-                    Dependiendo del puesto y de la normativa
-                    aplicable, podrán realizarse evaluaciones
-                    adicionales con personal autorizado.
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================================
-     OFERTAS
-     ====================================================== -->
+<!-- =========================================================
+     PÁGINA OFERTAS
+========================================================= -->
 
 <section
     id="ofertas"
-    class="ofertas"
+    class="pagina"
 >
 
-    <div class="contenedor">
+    <div class="seccion">
 
-        <h2 class="titulo-seccion">
+        <div class="contenedor">
 
-            Nuestras soluciones
+            <div class="titulo">
 
-        </h2>
+                <h2>
+                    Soluciones de Seguridad
+                </h2>
 
-
-        <div class="grid-ofertas">
-
-
-            <!-- =================================================
-                 OFERTA 1
-                 ================================================= -->
-
-            <div class="oferta">
-
-                <h3>
-                    Escudo PYME
-                </h3>
-
-                <p class="oferta-descripcion">
-
-                    Diseñada para locales comerciales,
-                    plazas pequeñas, residenciales y
-                    oficinas administrativas que necesitan
-                    protección confiable, respuesta rápida
-                    y un costo competitivo.
-
+                <p>
+                    Selecciona el nivel de protección
+                    adecuado para tu organización.
                 </p>
-
-
-                <ul>
-
-                    <li>
-                        Guardias de seguridad físicos
-                        capacitados.
-                    </li>
-
-                    <li>
-                        Control de accesos y patrullaje
-                        perimetral.
-                    </li>
-
-                    <li>
-                        Bitácoras digitales desde
-                        smartphones corporativos.
-                    </li>
-
-                    <li>
-                        Conexión de cámaras a nuestra
-                        Central de Recepción de Alarmas.
-                    </li>
-
-                    <li>
-                        Videovigilancia y gestión de
-                        botones de pánico.
-                    </li>
-
-                    <li>
-                        Protección antivirus corporativa
-                        para equipos principales.
-                    </li>
-
-                    <li>
-                        Respaldo eléctrico para continuidad
-                        del monitoreo.
-                    </li>
-
-                </ul>
-
-
-                <div class="precio">
-
-                    RD$223,000
-
-                </div>
-
-
-                <button
-                    class="btn-comprar"
-                    onclick="agregarCarrito(
-                        'Escudo PYME',
-                        223000
-                    )"
-                >
-
-                    Agregar al carrito
-
-                </button>
 
             </div>
 
 
-
-            <!-- =================================================
-                 OFERTA 2
-                 ================================================= -->
-
-            <div class="oferta">
-
-                <h3>
-                    Protección Corporativa Automatizada
-                </h3>
-
-                <p class="oferta-descripcion">
-
-                    Solución estándar para empresas
-                    medianas, almacenes, industrias,
-                    constructoras y zonas francas que
-                    necesitan un control estricto.
-
-                </p>
+            <div class="grid-ofertas">
 
 
-                <ul>
+                <!-- OFERTA 1 -->
 
-                    <li>
-                        Guardias de élite y supervisores
-                        de zona.
-                    </li>
+                <article class="oferta">
 
-                    <li>
-                        Radios digitales y sistemas
-                        corporativos de comunicación.
-                    </li>
+                    <div class="oferta-cabecera">
 
-                    <li>
-                        Cámaras corporativas y registro
-                        de incidentes.
-                    </li>
+                        <h3>
+                            Escudo PYME
+                        </h3>
 
-                    <li>
-                        Centro de mando y analíticas
-                        avanzadas de video.
-                    </li>
+                        <p>
+                            Protección confiable para
+                            pequeños negocios y oficinas.
+                        </p>
 
-                    <li>
-                        Firewall físico y monitoreo
-                        SIEM.
-                    </li>
-
-                    <li>
-                        Sistemas UPS y respaldo eléctrico.
-                    </li>
-
-                    <li>
-                        Preparación para empresas que
-                        buscan elevar sus procesos de
-                        seguridad.
-                    </li>
-
-                </ul>
+                    </div>
 
 
-                <div class="precio">
+                    <div class="oferta-cuerpo">
 
-                    RD$957,000
+                        <p class="oferta-descripcion">
 
-                </div>
+                            Diseñada para locales comerciales,
+                            plazas pequeñas, residenciales y
+                            oficinas administrativas.
+
+                        </p>
 
 
-                <button
-                    class="btn-comprar"
-                    onclick="agregarCarrito(
-                        'Protección Corporativa Automatizada',
-                        957000
-                    )"
-                >
+                        <ul>
 
-                    Agregar al carrito
+                            <li>
+                                Guardias de seguridad físicos
+                            </li>
 
-                </button>
+                            <li>
+                                Control de accesos
+                            </li>
+
+                            <li>
+                                Patrullaje perimetral
+                            </li>
+
+                            <li>
+                                Bitácoras digitales
+                            </li>
+
+                            <li>
+                                Monitoreo remoto CRA
+                            </li>
+
+                            <li>
+                                Videovigilancia
+                            </li>
+
+                            <li>
+                                Botones de pánico
+                            </li>
+
+                            <li>
+                                Ciberseguridad esencial
+                            </li>
+
+                            <li>
+                                Antivirus corporativo
+                            </li>
+
+                            <li>
+                                Respaldo eléctrico del monitoreo
+                            </li>
+
+                        </ul>
+
+
+                        <div class="precio">
+
+                            <small>
+                                Inversión estimada
+                            </small>
+
+                            <strong>
+                                RD$223,000
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="btn btn-azul"
+                            style="width:100%"
+                            onclick="agregarCarrito(1)"
+                        >
+                            🛒 Agregar al carrito
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- OFERTA 2 -->
+
+                <article class="oferta">
+
+                    <div class="oferta-cabecera">
+
+                        <h3>
+                            Protección Corporativa Automatizada
+                        </h3>
+
+                        <p>
+                            Seguridad para empresas medianas
+                            y operaciones industriales.
+                        </p>
+
+                    </div>
+
+
+                    <div class="oferta-cuerpo">
+
+                        <p class="oferta-descripcion">
+
+                            Solución para almacenes, industrias,
+                            constructoras y zonas francas.
+
+                        </p>
+
+
+                        <ul>
+
+                            <li>
+                                Guardias de élite
+                            </li>
+
+                            <li>
+                                Supervisores de zona
+                            </li>
+
+                            <li>
+                                Radios digitales
+                            </li>
+
+                            <li>
+                                Bodycams
+                            </li>
+
+                            <li>
+                                Centro de mando dedicado
+                            </li>
+
+                            <li>
+                                VideoWall industrial
+                            </li>
+
+                            <li>
+                                Analítica de video
+                            </li>
+
+                            <li>
+                                Firewall empresarial
+                            </li>
+
+                            <li>
+                                Sistema SIEM
+                            </li>
+
+                            <li>
+                                UPS y respaldo eléctrico
+                            </li>
+
+                        </ul>
+
+
+                        <div class="precio">
+
+                            <small>
+                                Inversión estimada
+                            </small>
+
+                            <strong>
+                                RD$957,000
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="btn btn-azul"
+                            style="width:100%"
+                            onclick="agregarCarrito(2)"
+                        >
+                            🛒 Agregar al carrito
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- OFERTA 3 -->
+
+                <article class="oferta">
+
+                    <div class="oferta-cabecera">
+
+                        <h3>
+                            Blindaje Élite de Alta Tecnología
+                        </h3>
+
+                        <p>
+                            Protección avanzada para
+                            infraestructuras críticas.
+                        </p>
+
+                    </div>
+
+
+                    <div class="oferta-cuerpo">
+
+                        <p class="oferta-descripcion">
+
+                            Diseñada para bancos, hoteles,
+                            multinacionales e infraestructuras
+                            críticas.
+
+                        </p>
+
+
+                        <ul>
+
+                            <li>
+                                Guardias de élite corporativos
+                            </li>
+
+                            <li>
+                                Radios TETRA/P25
+                            </li>
+
+                            <li>
+                                Streaming LTE
+                            </li>
+
+                            <li>
+                                SOC/CRA protegido
+                            </li>
+
+                            <li>
+                                Servidores redundantes
+                            </li>
+
+                            <li>
+                                VideoWall inteligente
+                            </li>
+
+                            <li>
+                                Ciberseguridad avanzada
+                            </li>
+
+                            <li>
+                                Microsoft Sentinel / Splunk
+                            </li>
+
+                            <li>
+                                Llaves físicas de seguridad
+                            </li>
+
+                            <li>
+                                Respaldo eléctrico de alta capacidad
+                            </li>
+
+                        </ul>
+
+
+                        <div class="precio">
+
+                            <small>
+                                Inversión estimada
+                            </small>
+
+                            <strong>
+                                RD$3,357,000
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="btn btn-rojo"
+                            style="width:100%"
+                            onclick="agregarCarrito(3)"
+                        >
+                            🛒 Agregar al carrito
+                        </button>
+
+                    </div>
+
+                </article>
 
             </div>
-
-
-
-            <!-- =================================================
-                 OFERTA 3
-                 ================================================= -->
-
-            <div class="oferta">
-
-                <h3>
-                    Blindaje Élite de Alta Tecnología
-                </h3>
-
-                <p class="oferta-descripcion">
-
-                    Solución de máxima seguridad para
-                    sectores como banca, hotelería,
-                    infraestructuras críticas y
-                    multinacionales.
-
-                </p>
-
-
-                <ul>
-
-                    <li>
-                        Operación élite en sitio.
-                    </li>
-
-                    <li>
-                        Sistemas de comunicación de
-                        misión crítica.
-                    </li>
-
-                    <li>
-                        Transmisión de video durante
-                        emergencias.
-                    </li>
-
-                    <li>
-                        Infraestructura tecnológica
-                        redundante.
-                    </li>
-
-                    <li>
-                        Ciberseguridad avanzada con
-                        herramientas de inteligencia.
-                    </li>
-
-                    <li>
-                        Protección de identidad y
-                        accesos críticos.
-                    </li>
-
-                    <li>
-                        Redundancia eléctrica de alta
-                        capacidad.
-                    </li>
-
-                </ul>
-
-
-                <div class="precio">
-
-                    RD$3,357,000
-
-                </div>
-
-
-                <button
-                    class="btn-comprar"
-                    onclick="agregarCarrito(
-                        'Blindaje Élite de Alta Tecnología',
-                        3357000
-                    )"
-                >
-
-                    Agregar al carrito
-
-                </button>
-
-            </div>
-
 
         </div>
 
@@ -1946,73 +2189,114 @@ footer p {
 
 
 
-<!-- ======================================================
-     CARRITO
-     ====================================================== -->
+<!-- =========================================================
+     PÁGINA CARRITO
+========================================================= -->
 
-<div
-    class="carrito-panel"
-    id="carritoPanel"
+<section
+    id="carrito"
+    class="pagina"
 >
 
+    <div class="seccion">
 
-    <div class="carrito-cabecera">
+        <div class="contenedor">
 
-        <h3>
-            🛒 Carrito de compras
-        </h3>
+            <div class="titulo">
 
-        <button
-            class="cerrar-carrito"
-            onclick="cerrarCarrito()"
-        >
-            ×
-        </button>
+                <h2>
+                    Carrito de contratación
+                </h2>
+
+                <p>
+                    Revisa las soluciones seleccionadas.
+                </p>
+
+            </div>
+
+
+            <div class="carrito-layout">
+
+
+                <div class="carrito-lista">
+
+                    <div id="listaCarrito">
+
+                        <div class="carrito-vacio">
+
+                            🛒
+
+                            <h3>
+                                Tu carrito está vacío
+                            </h3>
+
+                            <p>
+                                Agrega una de nuestras
+                                soluciones para comenzar.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <aside class="carrito-resumen">
+
+                    <h3>
+                        Resumen
+                    </h3>
+
+                    <p>
+                        Soluciones seleccionadas:
+                    </p>
+
+                    <div
+                        id="cantidadResumen"
+                        style="font-weight:800;"
+                    >
+                        0
+                    </div>
+
+                    <div class="total">
+                        RD$<span id="totalCarrito">0</span>
+                    </div>
+
+                    <button
+                        class="btn btn-rojo"
+                        style="width:100%"
+                        onclick="solicitarContratacion()"
+                    >
+                        Solicitar contratación
+                    </button>
+
+                    <br><br>
+
+                    <button
+                        class="btn btn-azul"
+                        style="width:100%"
+                        onclick="vaciarCarrito()"
+                    >
+                        Vaciar carrito
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </div>
 
     </div>
 
-
-    <div
-        class="carrito-items"
-        id="carritoItems"
-    >
-
-        <p>
-            Tu carrito está vacío.
-        </p>
-
-    </div>
-
-
-    <div class="carrito-total">
-
-        <span>
-            Total:
-        </span>
-
-        <span id="carritoTotal">
-            RD$0
-        </span>
-
-    </div>
-
-
-    <button
-        class="btn-finalizar"
-        onclick="finalizarCompra()"
-    >
-
-        Solicitar contratación
-
-    </button>
-
-</div>
+</section>
 
 
 
-<!-- ======================================================
+<!-- =========================================================
      FOOTER
-     ====================================================== -->
+========================================================= -->
 
 <footer>
 
@@ -2024,10 +2308,12 @@ footer p {
                 ENFOQUE SEGURO
             </strong>
 
-            &copy; 2026 |
+            © 2026
 
-            Su tranquilidad es nuestra estrategia
+        </p>
 
+        <p>
+            Su tranquilidad es nuestra estrategia.
         </p>
 
     </div>
@@ -2036,305 +2322,384 @@ footer p {
 
 
 
-<!-- ======================================================
-     JAVASCRIPT DEL CARRITO
-     ====================================================== -->
-
 <script>
 
-let carrito = [];
+    /* ========================================================
+       DATOS DE LAS OFERTAS
+    ======================================================== */
+
+    const productos = {
+
+        1: {
+            nombre: "Escudo PYME",
+            precio: 223000
+        },
+
+        2: {
+            nombre: "Protección Corporativa Automatizada",
+            precio: 957000
+        },
+
+        3: {
+            nombre: "Blindaje Élite de Alta Tecnología",
+            precio: 3357000
+        }
+
+    };
 
 
-/* ==========================================
-   AGREGAR PRODUCTO
-   ========================================== */
+    /* ========================================================
+       CARRITO
+    ======================================================== */
 
-function agregarCarrito(nombre, precio) {
-
-    const productoExistente =
-        carrito.find(
-            producto => producto.nombre === nombre
-        );
+    let carrito = [];
 
 
-    if (productoExistente) {
+    /* ========================================================
+       NAVEGACIÓN ENTRE PÁGINAS
+    ======================================================== */
 
-        productoExistente.cantidad++;
+    function mostrarPagina(nombre) {
 
-    } else {
+        document
+            .querySelectorAll(".pagina")
+            .forEach(pagina => {
 
-        carrito.push({
+                pagina.classList.remove("activa");
 
-            nombre: nombre,
+            });
 
-            precio: precio,
 
-            cantidad: 1
+        const pagina =
+            document.getElementById(nombre);
 
+
+        if (pagina) {
+
+            pagina.classList.add("activa");
+
+        }
+
+
+        document
+            .querySelectorAll(".nav-link")
+            .forEach(link => {
+
+                link.classList.remove("activo");
+
+                if (
+                    link.dataset.pagina === nombre
+                ) {
+
+                    link.classList.add("activo");
+
+                }
+
+            });
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
         });
 
     }
 
 
-    actualizarCarrito();
+    /* ========================================================
+       BOTONES DEL MENÚ
+    ======================================================== */
 
-    abrirCarrito();
+    document
+        .querySelectorAll(".nav-link")
+        .forEach(link => {
 
-}
+            link.addEventListener(
+                "click",
+                function(event) {
 
+                    event.preventDefault();
 
-/* ==========================================
-   ACTUALIZAR CARRITO
-   ========================================== */
+                    mostrarPagina(
+                        this.dataset.pagina
+                    );
 
-function actualizarCarrito() {
+                }
+            );
 
-    const contenedor =
-        document.getElementById(
-            "carritoItems"
-        );
-
-    const contador =
-        document.getElementById(
-            "contadorCarrito"
-        );
-
-    const totalElemento =
-        document.getElementById(
-            "carritoTotal"
-        );
+        });
 
 
-    contenedor.innerHTML = "";
+    /* ========================================================
+       AGREGAR AL CARRITO
+    ======================================================== */
+
+    function agregarCarrito(id) {
+
+        const producto =
+            productos[id];
 
 
-    if (carrito.length === 0) {
+        carrito.push(producto);
 
-        contenedor.innerHTML =
-            "<p>Tu carrito está vacío.</p>";
 
-        contador.textContent = "0";
+        actualizarCarrito();
 
-        totalElemento.textContent =
-            "RD$0";
 
-        return;
+        mostrarPagina("carrito");
 
     }
 
 
-    let total = 0;
-    let cantidadTotal = 0;
+    /* ========================================================
+       ACTUALIZAR CARRITO
+    ======================================================== */
+
+    function actualizarCarrito() {
+
+        const lista =
+            document.getElementById(
+                "listaCarrito"
+            );
+
+        const contador =
+            document.getElementById(
+                "contadorCarrito"
+            );
+
+        const cantidadResumen =
+            document.getElementById(
+                "cantidadResumen"
+            );
+
+        const totalElemento =
+            document.getElementById(
+                "totalCarrito"
+            );
 
 
-    carrito.forEach(
-        (producto, indice) => {
-
-            const subtotal =
-                producto.precio *
-                producto.cantidad;
+        contador.textContent =
+            carrito.length;
 
 
-            total += subtotal;
-
-            cantidadTotal +=
-                producto.cantidad;
+        cantidadResumen.textContent =
+            carrito.length;
 
 
-            const item =
-                document.createElement(
-                    "div"
-                );
+        if (carrito.length === 0) {
 
+            lista.innerHTML = `
 
-            item.className =
-                "item-carrito";
+                <div class="carrito-vacio">
 
+                    🛒
 
-            item.innerHTML = `
+                    <h3>
+                        Tu carrito está vacío
+                    </h3>
 
-                <strong>
-                    ${producto.nombre}
-                </strong>
+                    <p>
+                        Agrega una de nuestras
+                        soluciones para comenzar.
+                    </p>
 
-                <br>
-
-                <span>
-                    Cantidad:
-                    ${producto.cantidad}
-                </span>
-
-                <br>
-
-                <span class="item-precio">
-                    RD$${subtotal.toLocaleString(
-                        "es-DO"
-                    )}
-                </span>
-
-                <br>
-
-                <button
-                    class="eliminar-item"
-                    onclick="eliminarProducto(${indice})"
-                >
-                    Eliminar
-                </button>
+                </div>
 
             `;
 
+            totalElemento.textContent =
+                "0";
 
-            contenedor.appendChild(item);
+            return;
 
         }
-    );
 
 
-    contador.textContent =
-        cantidadTotal;
+        let total = 0;
 
 
-    totalElemento.textContent =
-        "RD$" +
-        total.toLocaleString(
-            "es-DO"
+        lista.innerHTML = "";
+
+
+        carrito.forEach(
+            (producto, indice) => {
+
+                total += producto.precio;
+
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "item-carrito";
+
+
+                item.innerHTML = `
+
+                    <div>
+
+                        <h3>
+                            ${producto.nombre}
+                        </h3>
+
+                        <span>
+                            RD$${formatear(
+                                producto.precio
+                            )}
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="btn-eliminar"
+                        onclick="eliminarCarrito(${indice})"
+                    >
+                        Eliminar
+                    </button>
+
+                `;
+
+
+                lista.appendChild(item);
+
+            }
         );
 
-}
 
-
-/* ==========================================
-   ELIMINAR PRODUCTO
-   ========================================== */
-
-function eliminarProducto(indice) {
-
-    carrito.splice(indice, 1);
-
-    actualizarCarrito();
-
-}
-
-
-/* ==========================================
-   ABRIR CARRITO
-   ========================================== */
-
-function abrirCarrito() {
-
-    document
-        .getElementById("carritoPanel")
-        .classList.add("activo");
-
-}
-
-
-/* ==========================================
-   CERRAR CARRITO
-   ========================================== */
-
-function cerrarCarrito() {
-
-    document
-        .getElementById("carritoPanel")
-        .classList.remove("activo");
-
-}
-
-
-/* ==========================================
-   FINALIZAR COMPRA
-   ========================================== */
-
-function finalizarCompra() {
-
-    if (carrito.length === 0) {
-
-        alert(
-            "El carrito está vacío."
-        );
-
-        return;
+        totalElemento.textContent =
+            formatear(total);
 
     }
 
 
-    let mensaje =
-        "Solicitud de contratación - Enfoque Seguro%0A%0A";
+    /* ========================================================
+       ELIMINAR
+    ======================================================== */
+
+    function eliminarCarrito(indice) {
+
+        carrito.splice(
+            indice,
+            1
+        );
 
 
-    let total = 0;
+        actualizarCarrito();
+
+    }
 
 
-    carrito.forEach(
-        producto => {
+    /* ========================================================
+       VACIAR
+    ======================================================== */
 
-            const subtotal =
-                producto.precio *
-                producto.cantidad;
+    function vaciarCarrito() {
+
+        carrito = [];
 
 
-            total += subtotal;
+        actualizarCarrito();
 
+    }
+
+
+    /* ========================================================
+       FORMATO MONEDA
+    ======================================================== */
+
+    function formatear(numero) {
+
+        return new Intl.NumberFormat(
+            "es-DO"
+        ).format(numero);
+
+    }
+
+
+    /* ========================================================
+       SOLICITUD DE CONTRATACIÓN
+    ======================================================== */
+
+    function solicitarContratacion() {
+
+        if (carrito.length === 0) {
+
+            alert(
+                "Tu carrito está vacío."
+            );
+
+            return;
+
+        }
+
+
+        let mensaje =
+            "ENFOQUE SEGURO%0A%0A" +
+            "Deseo solicitar información " +
+            "sobre las siguientes soluciones:%0A%0A";
+
+
+        carrito.forEach(producto => {
 
             mensaje +=
                 "• " +
                 producto.nombre +
-                " x" +
-                producto.cantidad +
                 " - RD$" +
-                subtotal.toLocaleString(
-                    "es-DO"
-                ) +
+                formatear(producto.precio) +
                 "%0A";
 
-        }
-    );
+        });
 
 
-    mensaje +=
-        "%0ATotal estimado: RD$" +
-        total.toLocaleString(
-            "es-DO"
+        const total =
+            carrito.reduce(
+                (suma, producto) =>
+                    suma + producto.precio,
+                0
+            );
+
+
+        mensaje +=
+            "%0ATotal estimado: RD$" +
+            formatear(total);
+
+
+        /*
+            Aquí puedes colocar posteriormente
+            el número de WhatsApp de la empresa.
+
+            Ejemplo:
+
+            window.open(
+                "https://wa.me/18090000000?text=" + mensaje,
+                "_blank"
+            );
+        */
+
+
+        alert(
+            "Solicitud preparada.\n\n" +
+            "Total estimado: RD$" +
+            formatear(total) +
+            "\n\n" +
+            "El siguiente paso será conectar este botón con WhatsApp o un formulario de contratación."
         );
 
-
-    /*
-       Aquí puedes sustituir el alert por
-       WhatsApp, correo electrónico,
-       formulario de contratación,
-       sistema de pagos, etc.
-    */
-
-    alert(
-        "Solicitud preparada.\n\n" +
-        "Total: RD$" +
-        total.toLocaleString(
-            "es-DO"
-        )
-    );
-
-}
-
-
-/* ==========================================
-   CERRAR CARRITO CON ESC
-   ========================================== */
-
-document.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Escape") {
-
-            cerrarCarrito();
-
-        }
-
     }
-);
+
+
+    /* ========================================================
+       INICIALIZACIÓN
+    ======================================================== */
+
+    actualizarCarrito();
 
 </script>
 
+
 </body>
+
 </html>
